@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#dcefe9" />
+  <title>A Gentle Rain — Un lago tranquilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rain" aria-hidden="true"></div>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="A Gentle Rain inicio"><span class="brand-mark">✿</span><span>A GENTLE RAIN</span></a>
+      <button class="quiet-button" id="rules-button" type="button"><span aria-hidden="true">ⓘ</span> Cómo jugar</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">UN MOMENTO PARA RESPIRAR</p>
+      <h1>Que florezca el lago.</h1>
+      <p class="subtitle">Une las flores, encuentra tu ritmo y deja que la lluvia haga el resto.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Partida de A Gentle Rain">
+      <aside class="side-panel">
+        <div class="stat-card score-card">
+          <span class="stat-label">FLORES ABIERTAS</span>
+          <div class="score-line"><strong id="bloom-count">0</strong><span>de 8</span></div>
+          <div class="progress" aria-label="Progreso de flores"><div id="progress-fill"></div></div>
+          <div class="flower-list" id="flower-list" aria-label="Flores disponibles"></div>
+        </div>
+        <div class="stat-card deck-card">
+          <span class="stat-label">LLUVIA RESTANTE</span>
+          <div class="deck-line"><div class="deck-stack" aria-hidden="true"><i></i><i></i><i></i></div><strong id="tiles-left">27</strong><span>losetas</span></div>
+          <p id="status-copy">La lluvia empieza cuando quieras.</p>
+        </div>
+        <button class="new-game" id="new-game" type="button"><span aria-hidden="true">↻</span> Nueva partida</button>
+        <p class="score-note">Tu puntuación: flores abiertas + losetas sin usar.</p>
+      </aside>
+
+      <section class="lake-panel">
+        <div class="lake-heading"><div><span class="stat-label">TU LAGO</span><span class="board-hint" id="board-hint">Elige una loseta para comenzar</span></div><div class="weather-icon" aria-hidden="true">☁</div></div>
+        <div class="lake-frame"><div class="board" id="board" aria-label="Tablero del lago"></div><div class="empty-board" id="empty-board"><span class="empty-lotus">✿</span><span>Un lago en calma</span><small>Roba una loseta para empezar</small></div></div>
+      </section>
+
+      <aside class="draw-panel">
+        <div class="draw-heading"><span class="stat-label">SIGUIENTE LOSETA</span><span class="draw-number" id="draw-number">—</span></div>
+        <div class="tile-well"><div class="tile" id="current-tile" aria-label="Loseta actual"></div><div class="tile-placeholder" id="tile-placeholder">?</div></div>
+        <div class="draw-controls"><button class="rotate-button" id="rotate-button" type="button" disabled><span aria-hidden="true">↻</span> Girar</button><button class="draw-button" id="draw-button" type="button">Robar loseta <span aria-hidden="true">→</span></button></div>
+        <p class="placement-hint" id="placement-hint">Cada borde que toque el lago debe coincidir.</p>
+      </aside>
+    </section>
+    <footer><span>Una pequeña pausa junto al agua</span><span>✦</span><span>Juega a tu ritmo</span></footer>
+  </main>
+
+  <dialog id="bloom-dialog" class="bloom-dialog" aria-labelledby="bloom-title">
+    <p class="eyebrow">EL LAGO FLORECE</p>
+    <h2 id="bloom-title">¿Qué flor abrirá?</h2>
+    <p id="bloom-square" class="bloom-square"></p>
+    <div id="bloom-options" class="bloom-options" aria-label="Elige una flor"></div>
+  </dialog>
+  <dialog id="rules-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
+    <p class="eyebrow">REGLAS EN UN MINUTO</p><h2>Deja que el lago crezca.</h2>
+    <ol><li><b>Roba una loseta</b> y gírala para encontrar un lugar junto a otra.</li><li><b>Haz coincidir todos los bordes</b> que toquen. Si no encaja en ningún lugar, se descarta.</li><li><b>Completa un cuadrado de cuatro losetas</b> para abrir una flor. Elige un color que rodee el centro y que aún no haya florecido.</li><li>La partida termina al abrir las ocho flores o al acabarse las losetas. Puntuación: flores abiertas + losetas que quedan.</li></ol>
+    <p class="rules-note">Las losetas de esta versión son generadas para cada partida; el azar y las decisiones crean un lago distinto cada vez.</p>
+    <form method="dialog"><button class="dialog-ok">Entendido</button></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
