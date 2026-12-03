@@ -56,7 +56,19 @@
       const valid = current && canPlace(p.x, p.y);
       if (current && !valid) cell.classList.add('invalid');
       cell.setAttribute('aria-label', valid ? 'Colocar loseta aquí' : 'Espacio del lago');
-      if (valid) { cell.title = 'Colocar loseta'; cell.addEventListener('click', () => placeAt(p.x, p.y)); }
+      if (valid) {
+        cell.classList.add('valid');
+        cell.setAttribute('role', 'button');
+        cell.tabIndex = 0;
+        cell.title = 'Colocar loseta aquí';
+        cell.addEventListener('click', () => placeAt(p.x, p.y));
+        cell.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            placeAt(p.x, p.y);
+          }
+        });
+      }
       boardEl.append(cell);
     }
     // Blooms float at the junction between the four tiles.
@@ -91,7 +103,7 @@
     current = deck.pop(); rotation = 0; turn++;
     $('#draw-number').textContent = `#${turn}`;
     $('#status-copy').textContent = 'Encuentra un lugar donde todos los bordes coincidan.';
-    $('#board-hint').textContent = 'Toca un espacio marcado para colocar la loseta';
+    $('#board-hint').textContent = 'Toca un + junto al lago para colocar la loseta';
     $('#placement-hint').textContent = 'Puedes girarla; cada borde que toque debe coincidir.';
     $('#draw-button').disabled = true; $('#rotate-button').disabled = false; $('#tile-placeholder').style.display = 'none';
     renderCurrent(); render(); updateStats();
@@ -108,7 +120,7 @@
       // Keep the orientation that was just checked; resetting to zero hid every
       // legal placement whenever the tile only fitted after turning.
       rotation = legalRotation;
-      $('#placement-hint').textContent = 'Los espacios marcados aceptan esta orientación. Puedes girarla para buscar otras.';
+      $('#placement-hint').textContent = 'Toca uno de los + para colocarla. Al girarla, cambiarán los lugares disponibles.';
       renderCurrent(); render();
     }
   }
