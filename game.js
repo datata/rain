@@ -95,12 +95,22 @@
     $('#placement-hint').textContent = 'Puedes girarla; cada borde que toque debe coincidir.';
     $('#draw-button').disabled = true; $('#rotate-button').disabled = false; $('#tile-placeholder').style.display = 'none';
     renderCurrent(); render(); updateStats();
-    if (![0, 1, 2, 3].some(r => { rotation = r; return [...getCandidatePositions()].some(([x, y]) => canPlace(x, y)); })) {
+    const legalRotation = [0, 1, 2, 3].find(r => {
+      rotation = r;
+      return [...getCandidatePositions()].some(([x, y]) => canPlace(x, y));
+    });
+    if (legalRotation === undefined) {
       showToast('No hay ningún lugar donde encaje. La loseta se descarta.');
       current = null; rotation = 0; $('#draw-button').disabled = false; $('#rotate-button').disabled = true; renderCurrent(); render();
       updateStats();
       if (!deck.length) endGame();
-    } else { rotation = 0; renderCurrent(); render(); }
+    } else {
+      // Keep the orientation that was just checked; resetting to zero hid every
+      // legal placement whenever the tile only fitted after turning.
+      rotation = legalRotation;
+      $('#placement-hint').textContent = 'Los espacios marcados aceptan esta orientación. Puedes girarla para buscar otras.';
+      renderCurrent(); render();
+    }
   }
   function *getCandidatePositions() {
     const seen = new Set();
