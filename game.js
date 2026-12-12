@@ -204,20 +204,3 @@
   $('#rules-button').addEventListener('click', () => $('#rules-dialog').showModal());
   makeFlowerList(); newGame();
 })();
-
-// Expand the game area while keeping every play control available.
-(() => {
-  const button = document.querySelector('#expand-button');
-  const layout = document.querySelector('.game-layout');
-  const label = button.querySelector('.expand-label');
-  function toggle() {
-    const expanded = layout.classList.toggle('is-expanded');
-    button.setAttribute('aria-pressed', String(expanded));
-    label.textContent = expanded ? 'Salir del tablero' : 'Ampliar tablero';
-    document.body.classList.toggle('board-expanded', expanded);
-  }
-  button.addEventListener('click', toggle);
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && layout.classList.contains('is-expanded')) toggle();
-  });
-})();
